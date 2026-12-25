@@ -20,6 +20,7 @@
 document.getElementById("knopf").onclick = function () {
   document.querySelectorAll("p").forEach(function (p) {
     p.textContent = p.textContent.replaceAll("Der Benutzer", "Die benutzende Person");
+    p.textContent = p.textContent.replaceAll("Die Mitarbeiter", "Die Mitarbeitenden");
   });
 };
 </script>
