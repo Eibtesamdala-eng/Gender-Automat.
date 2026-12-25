@@ -15,3 +15,11 @@
 <p>Die Anfänger hören zu.</p>
 </main>
 <footer>Impressum</footer>
+<button id="knopf">Gendern</button>
+<script>
+document.getElementById("knopf").onclick = function () {
+  document.querySelectorAll("p").forEach(function (p) {
+    p.textContent = p.textContent.replaceAll("Der Benutzer", "Die benutzende Person");
+  });
+};
+</script>
