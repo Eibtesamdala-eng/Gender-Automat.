@@ -6,46 +6,43 @@
 <header><svg width="60" height="60"><rect width="60" height="60" rx="12" fill="teal"/><text x="30" y="38" font-size="22" fill="white" text-anchor="middle">TK</text></svg><h1>Gender-Automat</h1><nav class="nav nav-pills mb-3"><a class="nav-link" href="#">Start</a><a class="nav-link" href="#a1">Anleitungen</a><a class="nav-link" href="#impressum">Impressum</a></nav></header>
 <div id="layout" class="d-flex flex-column flex-md-row gap-4">
 <nav class="d-flex flex-md-column gap-2 text-nowrap"><a href="#a1">Anleitung 1</a><a href="#a2">Anleitung 2</a><a href="#a3">Anleitung 3</a></nav>
-<main dir="ltr">
-<h2 id="a1">Anleitung 1: Mikrowelle</h2>
-<p>Der Benutzer öffnet die Tür der Mikrowelle.</p>
-<p>Bei einem Defekt muss der Techniker das Gerät reparieren.</p>
-<p>Die Mitarbeiter reinigen die Mikrowelle.</p>
-<h2 id="a2">Anleitung 2: Rasierer</h2>
-<p>Der Kunde lädt den Rasierer.</p>
-<p>Der Besitzer entfernt die Haare aus dem Gerät.</p>
-<p>Die Nutzer sollen sich vorsichtig rasieren.</p>
-<h2 id="a3">Anleitung 3: Ergometer</h2>
-<p>Der Sportler stellt das Ergometer ein.</p>
-<p>Der Trainer erklärt dem Sportler das Gerät.</p>
-<p>Die Anfänger hören zu.</p>
-<div id="autorentext"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.6/purify.min.js"></script>
-<script>
-const rohtext = '<p>Testtext vom Autor.</p><img src="x" onerror="alert(1)">';
-document.getElementById("autorentext").innerHTML = DOMPurify.sanitize(rohtext);
-</script>
-</main>
+<main dir="ltr"></main>
 </div>
-<script>
-const sprache = new URLSearchParams(location.search).get("lang") || navigator.language;
-if (["ar","he","fa","ur"].includes(sprache.slice(0,2))) document.getElementById("layout").dir = "rtl";
-</script>
 <button id="knopf">Gendern</button>
 <footer id="impressum">Impressum | Datenschutz<br>Fiktive Übungsseite für eine Fallstudie. Es werden keine Eingaben gespeichert.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.6/purify.min.js"></script>
 <script>
+// Simulierte Texte aus dem CMS (mit harmlosem Testcode im ersten Text)
+const texte = [
+'<h2 id="a1">Anleitung 1: Mikrowelle</h2><p>Der Benutzer öffnet die Tür der Mikrowelle.</p><p>Bei einem Defekt muss der Techniker das Gerät reparieren.</p><p>Die Mitarbeiter reinigen die Mikrowelle.</p><img src="x" onerror="alert(1)">',
+'<h2 id="a2">Anleitung 2: Rasierer</h2><p>Der Kunde lädt den Rasierer.</p><p>Der Besitzer entfernt die Haare aus dem Gerät.</p><p>Die Nutzer sollen sich vorsichtig rasieren.</p>',
+'<h2 id="a3">Anleitung 3: Ergometer</h2><p>Der Sportler stellt das Ergometer ein.</p><p>Der Trainer erklärt dem Sportler das Gerät.</p><p>Die Anfänger hören zu.</p>'
+];
+// Jeder Text wird vor der Anzeige gereinigt
+document.querySelector("main").innerHTML = texte.map(function (t) {
+return DOMPurify.sanitize(t, {ALLOWED_TAGS: ["h2", "p"], ALLOWED_ATTR: ["id"]});
+}).join("");
+
+const sprache = new URLSearchParams(location.search).get("lang") || navigator.language;
+if (["ar","he","fa","ur"].includes(sprache.slice(0,2))) document.getElementById("layout").dir = "rtl";
+
+const regeln = [
+["Der Benutzer", "Die benutzende Person"],
+["Die Mitarbeiter", "Die Mitarbeitenden"],
+["Die Nutzer", "Die Nutzenden"],
+["Die Anfänger", "Die Anfangenden"],
+["der Techniker", "die technische Fachkraft"],
+["Der Kunde", "Die Kundschaft"],
+["Der Besitzer", "Die besitzende Person"],
+["Der Sportler", "Die trainierende Person"],
+["Der Trainer", "Die Trainingsleitung"],
+["dem Sportler", "der trainierenden Person"]
+];
 document.getElementById("knopf").onclick = function () {
-document.querySelectorAll("p").forEach(function (p) {
-p.textContent = p.textContent.replaceAll("Der Benutzer", "Die benutzende Person");
-p.textContent = p.textContent.replaceAll("Die Mitarbeiter", "Die Mitarbeitenden");
-p.textContent = p.textContent.replaceAll("Die Nutzer", "Die Nutzenden");
-p.textContent = p.textContent.replaceAll("Die Anfänger", "Die Anfangenden");
-p.textContent = p.textContent.replaceAll("der Techniker", "die technische Fachkraft");
-p.textContent = p.textContent.replaceAll("Der Kunde", "Die Kundschaft");
-p.textContent = p.textContent.replaceAll("Der Besitzer", "Die besitzende Person");
-p.textContent = p.textContent.replaceAll("Der Sportler", "Die trainierende Person");
-p.textContent = p.textContent.replaceAll("Der Trainer", "Die Trainingsleitung");
-p.textContent = p.textContent.replaceAll("dem Sportler", "der trainierenden Person");
+document.querySelectorAll("main p").forEach(function (p) {
+regeln.forEach(function (r) {
+p.textContent = p.textContent.replaceAll(r[0], r[1]);
+});
 });
 };
 </script>
