@@ -18,11 +18,17 @@
 <button id="knopf">Gendern</button>
 <script>
 document.getElementById("knopf").onclick = function () {
-  document.querySelectorAll("p").forEach(function (p) {
-    p.textContent = p.textContent.replaceAll("Der Benutzer", "Die benutzende Person");
-    p.textContent = p.textContent.replaceAll("Die Mitarbeiter", "Die Mitarbeitenden");
-    p.textContent = p.textContent.replaceAll("Die Nutzer", "Die Nutzenden");
-    p.textContent = p.textContent.replaceAll("Die Anfänger", "Die Anfangenden");
+document.querySelectorAll("p").forEach(function (p) {
+p.textContent = p.textContent.replaceAll("Der Benutzer", "Die benutzende Person");
+p.textContent = p.textContent.replaceAll("Die Mitarbeiter", "Die Mitarbeitenden");
+p.textContent = p.textContent.replaceAll("Die Nutzer", "Die Nutzenden");
+p.textContent = p.textContent.replaceAll("Die Anfänger", "Die Anfangenden");
+p.textContent = p.textContent.replaceAll("der Techniker", "die technische Fachkraft");
+p.textContent = p.textContent.replaceAll("Der Kunde", "Die kaufende Person");
+p.textContent = p.textContent.replaceAll("Der Besitzer", "Die besitzende Person");
+p.textContent = p.textContent.replaceAll("Der Sportler", "Die trainierende Person");
+p.textContent = p.textContent.replaceAll("Der Trainer", "Die Trainingsleitung");
+p.textContent = p.textContent.replaceAll("dem Sportler", "der trainierenden Person");
   });
 };
 </script>
