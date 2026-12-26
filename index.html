@@ -13,6 +13,12 @@
 <p>Der Sportler stellt das Ergometer ein.</p>
 <p>Der Trainer erklärt dem Sportler das Gerät.</p>
 <p>Die Anfänger hören zu.</p>
+<div id="autorentext"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.6/purify.min.js"></script>
+<script>
+const rohtext = '<p>Testtext vom Autor.</p><img src="x" onerror="alert(1)">';
+document.getElementById("autorentext").innerHTML = DOMPurify.sanitize(rohtext);
+</script>
 </main>
 <footer>Impressum</footer>
 <button id="knopf">Gendern</button>
